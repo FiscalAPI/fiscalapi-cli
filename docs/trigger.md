@@ -75,7 +75,8 @@ $ fiscalapi trigger invoice.canceled --json
 
 - El evento tiene la forma y la firma de uno real: el recurso, `status`, `previousStatus` y `reason` de su tipo (por
   ejemplo, `invoice.canceled` pasa de `C` a `X` con `reason` en `null`, e `invoice.cancellation_rejected` trae
-  `reason: "rejectedByRecipient"`). Tu servidor lo verifica con el mismo código.
+  `reason: "rejectedByRecipient"`). Los eventos de saldo traen además `creditType`: `credit_balance.low` pasa de
+  `normal` a `low` con `creditType: "stamp"`. Tu servidor lo verifica con el mismo código.
 - Llega solo al destino indicado, aunque no esté suscrito a ese tipo ni a esa persona. Tus demás webhooks no lo
   reciben.
 - Es un solo intento: si tu servidor falla, no se reintenta. Repítelo con `trigger` o con
