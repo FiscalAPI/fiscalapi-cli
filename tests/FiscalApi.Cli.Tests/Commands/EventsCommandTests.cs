@@ -15,6 +15,9 @@ public sealed class EventsCommandTests
     private const string OtherEnvelope =
         """{"id":"evt-2","type":"webhook.test","createdAt":"2026-10-12T15:40:00Z","personId":null,"data":{"relatedObject":{"id":"we-1","type":"webhook","url":"/api/v4/webhooks/we-1"},"status":null,"previousStatus":null,"reason":null}}""";
 
+    private const string BalanceEnvelope =
+        """{"id":"evt-3","type":"credit_balance.critical","createdAt":"2026-12-02T14:40:10Z","personId":"persona-2","data":{"relatedObject":{"id":"persona-2","type":"person","url":"/api/v4/people/persona-2"},"status":"critical","previousStatus":"normal","reason":null,"creditType":"stamp"}}""";
+
     private const string Page =
         $$"""{"items":[{{Envelope}},{{OtherEnvelope}}],"pageNumber":1,"totalPages":1,"totalCount":2,"hasPreviousPage":false,"hasNextPage":false}""";
 
@@ -116,6 +119,23 @@ public sealed class EventsCommandTests
         await _cli.RunAsync("events", "list", "--json");
 
         _cli.AssertJsonOut(Page);
+    }
+
+    [Fact]
+    public async Task A_balance_event_lists_its_person_in_the_table_and_keeps_credit_type_in_json()
+    {
+        const string balancePage =
+            $$"""{"items":[{{BalanceEnvelope}}],"pageNumber":1,"totalPages":1,"totalCount":1,"hasPreviousPage":false,"hasNextPage":false}""";
+        _cli.Api.RespondJson(HttpStatusCode.OK, ApiCommandHarness.Success(balancePage));
+
+        await _cli.RunAsync("events", "list");
+        var row = _cli.Out.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)[1];
+        Assert.Matches(@"^evt-3\s+credit_balance\.critical\s+2026-12-02T14:40:10Z\s+persona-2\s+persona-2$", row);
+
+        var json = new ApiCommandHarness();
+        json.Api.RespondJson(HttpStatusCode.OK, ApiCommandHarness.Success(balancePage));
+        await json.RunAsync("events", "list", "--json");
+        json.AssertJsonOut(balancePage);
     }
 
     [Fact]

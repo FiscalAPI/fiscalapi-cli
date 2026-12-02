@@ -14,6 +14,12 @@ public static class WebhookEventTypes
 
     public const string DownloadRuleSuspended = "download_rule.suspended";
 
+    public const string CreditBalanceLow = "credit_balance.low";
+
+    public const string CreditBalanceCritical = "credit_balance.critical";
+
+    public const string CreditBalanceDepleted = "credit_balance.depleted";
+
     public static IReadOnlyList<string> Subscribable { get; } =
     [
         InvoiceCancellationRequested,
@@ -21,6 +27,9 @@ public static class WebhookEventTypes
         InvoiceCancellationRejected,
         DownloadRequestCompleted,
         DownloadRequestAbandoned,
-        DownloadRuleSuspended
+        DownloadRuleSuspended,
+        CreditBalanceLow,
+        CreditBalanceCritical,
+        CreditBalanceDepleted
     ];
 }
