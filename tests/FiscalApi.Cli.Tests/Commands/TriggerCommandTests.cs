@@ -132,10 +132,13 @@ public sealed class TriggerCommandTests
     }
 
     [Fact]
-    public void Type_completes_with_the_six_subscribable_event_types()
+    public void Type_completes_with_the_nine_subscribable_event_types()
     {
         string[] expected =
         [
+            "credit_balance.critical",
+            "credit_balance.depleted",
+            "credit_balance.low",
             "download_request.abandoned",
             "download_request.completed",
             "download_rule.suspended",

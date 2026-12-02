@@ -15,7 +15,7 @@ Requiere una API key con el permiso `Webhooks.Manage` ([Autenticación](autentic
 
 | Argumento | Descripción                                                                                                                                                                                    |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<type>`  | Tipo de evento: `invoice.cancellation_requested`, `invoice.canceled`, `invoice.cancellation_rejected`, `download_request.completed`, `download_request.abandoned` o `download_rule.suspended`. |
+| `<type>`  | Tipo de evento: `invoice.cancellation_requested`, `invoice.canceled`, `invoice.cancellation_rejected`, `download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical` o `credit_balance.depleted`. |
 
 `fiscalapi trigger --help` lista los tipos. Quien valida el tipo es la API, así que un tipo nuevo funciona sin
 actualizar el CLI. `webhook.test` no se dispara con `trigger`.

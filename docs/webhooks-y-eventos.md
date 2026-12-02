@@ -88,7 +88,7 @@ el aviso de guardarlo, a stderr.
 En bash y zsh, escribe `'*'` entre comillas para que el shell no lo expanda.
 
 Los tipos de evento son `invoice.cancellation_requested`, `invoice.canceled`, `invoice.cancellation_rejected`,
-`download_request.completed`, `download_request.abandoned` y `download_rule.suspended`. La API valida la URL y los
+`download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical` y `credit_balance.depleted`. La API valida la URL y los
 tipos; si algo no es válido, responde 400 con una línea por cada regla que falló.
 
 ### Filtrar por persona
