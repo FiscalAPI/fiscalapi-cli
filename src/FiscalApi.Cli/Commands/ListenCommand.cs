@@ -17,7 +17,8 @@ public sealed class ListenCommand : Command
 
     private readonly Option<IReadOnlyList<string>> _events = new("--events")
     {
-        Description = "Comma-separated event types, e.g. invoice.canceled,download_request.completed. Defaults to all.",
+        Description = "Comma-separated event types, e.g. invoice.canceled,download_request.completed. Defaults to *, " +
+                      "all types except usage_order.* and billing_scheme.*, which must be listed by name.",
         HelpName = "types",
         Arity = ArgumentArity.ExactlyOne,
         CustomParser = CommaSeparatedValues.Parse,

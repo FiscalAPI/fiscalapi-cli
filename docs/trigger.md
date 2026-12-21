@@ -15,7 +15,7 @@ Requiere una API key con el permiso `Webhooks.Manage` ([Autenticación](autentic
 
 | Argumento | Descripción                                                                                                                                                                                    |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<type>`  | Tipo de evento: `invoice.cancellation_requested`, `invoice.canceled`, `invoice.cancellation_rejected`, `download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical` o `credit_balance.depleted`. |
+| `<type>`  | Tipo de evento: `invoice.cancellation_requested`, `invoice.canceled`, `invoice.cancellation_rejected`, `download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical`, `credit_balance.depleted`, `usage_order.open`, `usage_order.paid`, `usage_order.waived`, `usage_order.uncollectible`, `billing_scheme.pay_as_you_go` o `billing_scheme.prepaid`. |
 
 `fiscalapi trigger --help` lista los tipos. Quien valida el tipo es la API, así que un tipo nuevo funciona sin
 actualizar el CLI. `webhook.test` no se dispara con `trigger`.
@@ -76,9 +76,12 @@ $ fiscalapi trigger invoice.canceled --json
 - El evento tiene la forma y la firma de uno real: el recurso, `status`, `previousStatus` y `reason` de su tipo (por
   ejemplo, `invoice.canceled` pasa de `C` a `X` con `reason` en `null`, e `invoice.cancellation_rejected` trae
   `reason: "rejectedByRecipient"`). Los eventos de saldo traen además `creditType`: `credit_balance.low` pasa de
-  `normal` a `low` con `creditType: "stamp"`. Tu servidor lo verifica con el mismo código.
+  `normal` a `low` con `creditType: "stamp"`. Los del pago por uso traen su motivo: `usage_order.paid` pasa de `open`
+  a `paid` con `reason: "automaticCharge"`, y `billing_scheme.prepaid` pasa de `PayAsYouGo` a `Prepaid` con
+  `reason: "overdue"`. Tu servidor lo verifica con el mismo código.
 - Llega solo al destino indicado, aunque no esté suscrito a ese tipo ni a esa persona. Tus demás webhooks no lo
-  reciben.
+  reciben. Por eso un `usage_order.*` o un `billing_scheme.*` de `trigger` también llega a un destino con `*`, que en
+  un evento real no los recibe.
 - Es un solo intento: si tu servidor falla, no se reintenta. Repítelo con `trigger` o con
   [`fiscalapi events resend <eventId>`](webhooks-y-eventos.md#reenviar-un-evento), con el mismo `--webhook` del
   `trigger`: sin él, el reenvío va a tu sesión de `listen`.

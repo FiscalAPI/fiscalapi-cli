@@ -15,7 +15,7 @@ Requiere una API key con el permiso `Webhooks.Manage` ([Autenticación](autentic
 | Opción                | Descripción                                                                                                                              |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `--forward-to <url>`  | URL absoluta `http` o `https` de tu servidor, por ejemplo `http://localhost:3000/webhooks`. Sin ella, `listen` solo muestra los eventos. |
-| `--events <types>`    | Tipos separados por coma, por ejemplo `invoice.canceled,invoice.cancellation_rejected`. Por omisión, `*` (todos).                        |
+| `--events <types>`    | Tipos separados por coma, por ejemplo `invoice.canceled,invoice.cancellation_rejected`. Por omisión, `*`: todos, salvo `usage_order.*` y `billing_scheme.*`, que se listan por nombre. |
 | `--headers <headers>` | Headers extra en cada reenvío, como `"Name:Value,Name:Value"`. El valor puede llevar `:`.                                                |
 | `--skip-verify`       | No verifica el certificado TLS de `--forward-to` (por ejemplo, uno autofirmado). Nunca afecta a la conexión con la API.                  |
 | `--print-secret`      | Imprime solo el secreto de firma de una sesión nueva en stdout y termina.                                                                |
