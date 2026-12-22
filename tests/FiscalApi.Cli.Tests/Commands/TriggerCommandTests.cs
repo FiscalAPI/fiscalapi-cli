@@ -132,10 +132,12 @@ public sealed class TriggerCommandTests
     }
 
     [Fact]
-    public void Type_completes_with_the_nine_subscribable_event_types()
+    public void Type_completes_with_the_fifteen_subscribable_event_types()
     {
         string[] expected =
         [
+            "billing_scheme.pay_as_you_go",
+            "billing_scheme.prepaid",
             "credit_balance.critical",
             "credit_balance.depleted",
             "credit_balance.low",
@@ -144,7 +146,11 @@ public sealed class TriggerCommandTests
             "download_rule.suspended",
             "invoice.canceled",
             "invoice.cancellation_rejected",
-            "invoice.cancellation_requested"
+            "invoice.cancellation_requested",
+            "usage_order.open",
+            "usage_order.paid",
+            "usage_order.uncollectible",
+            "usage_order.waived"
         ];
 
         Assert.Equal(expected, ArgumentCompletions("trigger "));

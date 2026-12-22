@@ -25,7 +25,8 @@ public sealed class WebhookOptions
 
     public Option<IReadOnlyList<string>> Events { get; } = new("--events")
     {
-        Description = "Comma-separated event types, e.g. invoice.canceled,invoice.cancellation_rejected, or * for all.",
+        Description = "Comma-separated event types, e.g. invoice.canceled,invoice.cancellation_rejected, or * for all " +
+                      "except usage_order.* and billing_scheme.*, which must be listed by name.",
         HelpName = "types",
         Arity = ArgumentArity.ExactlyOne,
         CustomParser = CommaSeparatedValues.Parse

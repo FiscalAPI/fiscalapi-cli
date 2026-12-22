@@ -60,7 +60,7 @@ deshabilitado), `Failing since` (entregas que fallan), y `Listen session person`
 | Opción                 | Descripción                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
 | `--url <url>`          | Obligatoria. URL `https` que recibe las entregas.                                             |
-| `--events <types>`     | Obligatoria. Tipos separados por coma, o `*` para todos.                                      |
+| `--events <types>`     | Obligatoria. Tipos separados por coma, o `*` para todos salvo los de selección explícita.     |
 | `--description <text>` | Descripción libre, hasta 256 caracteres.                                                      |
 | `--person <id>`        | Solo los eventos de esta persona. Se repite (`--person a --person b`) o va separado por coma. |
 | `--all-persons`        | Los eventos de todas las personas. Es el comportamiento sin `--person`.                       |
@@ -88,8 +88,13 @@ el aviso de guardarlo, a stderr.
 En bash y zsh, escribe `'*'` entre comillas para que el shell no lo expanda.
 
 Los tipos de evento son `invoice.cancellation_requested`, `invoice.canceled`, `invoice.cancellation_rejected`,
-`download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical` y `credit_balance.depleted`. La API valida la URL y los
+`download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical`, `credit_balance.depleted`, `usage_order.open`, `usage_order.paid`, `usage_order.waived`, `usage_order.uncollectible`, `billing_scheme.pay_as_you_go` y `billing_scheme.prepaid`. La API valida la URL y los
 tipos; si algo no es válido, responde 400 con una línea por cada regla que falló.
+
+Los `usage_order.*` (las órdenes de pago por uso) y los `billing_scheme.*` (el esquema de cobro de tu cuenta) son de
+selección explícita: `*` no los incluye. Para recibirlos, lista cada tipo en `--events`, por ejemplo
+`--events usage_order.paid,billing_scheme.prepaid`. `*` no se combina con otros tipos: para recibir también los demás,
+lístalos todos.
 
 ### Filtrar por persona
 

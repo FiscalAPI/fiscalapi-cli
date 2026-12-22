@@ -20,6 +20,18 @@ public static class WebhookEventTypes
 
     public const string CreditBalanceDepleted = "credit_balance.depleted";
 
+    public const string UsageOrderOpen = "usage_order.open";
+
+    public const string UsageOrderPaid = "usage_order.paid";
+
+    public const string UsageOrderWaived = "usage_order.waived";
+
+    public const string UsageOrderUncollectible = "usage_order.uncollectible";
+
+    public const string BillingSchemePayAsYouGo = "billing_scheme.pay_as_you_go";
+
+    public const string BillingSchemePrepaid = "billing_scheme.prepaid";
+
     public static IReadOnlyList<string> Subscribable { get; } =
     [
         InvoiceCancellationRequested,
@@ -30,6 +42,12 @@ public static class WebhookEventTypes
         DownloadRuleSuspended,
         CreditBalanceLow,
         CreditBalanceCritical,
-        CreditBalanceDepleted
+        CreditBalanceDepleted,
+        UsageOrderOpen,
+        UsageOrderPaid,
+        UsageOrderWaived,
+        UsageOrderUncollectible,
+        BillingSchemePayAsYouGo,
+        BillingSchemePrepaid
     ];
 }
