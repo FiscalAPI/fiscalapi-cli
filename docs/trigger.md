@@ -120,7 +120,8 @@ Error: Sorry, it's not me, it's you.
 | 403    | `fiscalapi trigger no está disponible en producción; usa el ambiente de pruebas.`                       | Quita `--live`.                                                                                                 |
 | 403    | `No tienes permiso para administrar webhooks.`                                                          | Usa una API key con el permiso `Webhooks.Manage` ([detalles](solucion-de-problemas.md#403-sin-webhooksmanage)). |
 | 404    | `No such resource for the given Id: <id>`                                                               | Revisa `--webhook`: no existe, se eliminó o no es de tu cuenta.                                                 |
-| 429    | `Se excedió el límite de solicitudes de la familia BusinessWrite (<detalle>). Reintenta en N segundos.` | Espera los segundos que indica y repite.                                                                        |
+| 429    | `Superaste el límite de <n> solicitudes por minuto. Espera <s> segundos y reintenta. …`                 | Espera los segundos que indica y repite ([límites de uso](https://docs.fiscalapi.com/rate-limits)).             |
+| 429    | `Tienes <n> solicitudes en curso, el máximo permitido. Espera a que termine alguna y reintenta. …`      | Espera a que termine otra solicitud de tu cuenta y repite.                                                      |
 
 Más casos en [Solución de problemas](solucion-de-problemas.md#fiscalapi-trigger).
 
