@@ -8,6 +8,8 @@ public static class WebhookEventTypes
 
     public const string InvoiceCancellationRejected = "invoice.cancellation_rejected";
 
+    public const string InvoiceRecovered = "invoice.recovered";
+
     public const string DownloadRequestCompleted = "download_request.completed";
 
     public const string DownloadRequestAbandoned = "download_request.abandoned";
@@ -37,6 +39,7 @@ public static class WebhookEventTypes
         InvoiceCancellationRequested,
         InvoiceCanceled,
         InvoiceCancellationRejected,
+        InvoiceRecovered,
         DownloadRequestCompleted,
         DownloadRequestAbandoned,
         DownloadRuleSuspended,
