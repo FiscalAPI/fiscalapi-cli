@@ -147,6 +147,7 @@ public sealed class TriggerCommandTests
             "invoice.canceled",
             "invoice.cancellation_rejected",
             "invoice.cancellation_requested",
+            "invoice.recovered",
             "usage_order.open",
             "usage_order.paid",
             "usage_order.uncollectible",

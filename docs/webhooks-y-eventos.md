@@ -88,7 +88,7 @@ el aviso de guardarlo, a stderr.
 En bash y zsh, escribe `'*'` entre comillas para que el shell no lo expanda.
 
 Los tipos de evento son `invoice.cancellation_requested`, `invoice.canceled`, `invoice.cancellation_rejected`,
-`download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical`, `credit_balance.depleted`, `usage_order.open`, `usage_order.paid`, `usage_order.waived`, `usage_order.uncollectible`, `billing_scheme.pay_as_you_go` y `billing_scheme.prepaid`. La API valida la URL y los
+`invoice.recovered`, `download_request.completed`, `download_request.abandoned`, `download_rule.suspended`, `credit_balance.low`, `credit_balance.critical`, `credit_balance.depleted`, `usage_order.open`, `usage_order.paid`, `usage_order.waived`, `usage_order.uncollectible`, `billing_scheme.pay_as_you_go` y `billing_scheme.prepaid`. La API valida la URL y los
 tipos; si algo no es válido, responde 400 con una línea por cada regla que falló.
 
 Los `usage_order.*` (las órdenes de pago por uso) y los `billing_scheme.*` (el esquema de cobro de tu cuenta) son de
